@@ -13,9 +13,9 @@ const projects = {
     tools: [], stackNote: 'ACF Flexible Content використаний для індивідуального конструктора сторінок.',
     url: 'https://www.bullethq.ie/', domain: 'bullethq.ie', cover: 'assets/bullethq-desktop.png',
     images: [
-      {src: 'assets/bullethq-desktop.png', title: 'Головна · Desktop', caption: 'Підготовлений скриншот десктопної головної сторінки BulletHQ.', detail: 'Frontend та інтеграція у WordPress.'},
-      {src: 'assets/bullethq-mobile.png', title: 'Головна · Mobile', caption: 'Підготовлений скриншот мобільної головної сторінки BulletHQ.', detail: 'Мобільне відображення сайту.'},
-      {src: 'assets/bullethq-guides.png', title: 'Accounting Guides', caption: 'Підготовлений скриншот розділу Accounting Guides сайту BulletHQ.', detail: 'Внутрішній розділ сайту.'}
+      { src: 'assets/bullethq-desktop.png', title: 'Головна · Desktop', caption: 'Підготовлений скриншот десктопної головної сторінки BulletHQ.', detail: 'Frontend та інтеграція у WordPress.' },
+      { src: 'assets/bullethq-mobile.png', title: 'Головна · Mobile', caption: 'Підготовлений скриншот мобільної головної сторінки BulletHQ.', detail: 'Мобільне відображення сайту.' },
+      { src: 'assets/bullethq-guides.png', title: 'Accounting Guides', caption: 'Підготовлений скриншот розділу Accounting Guides сайту BulletHQ.', detail: 'Внутрішній розділ сайту.' }
     ], next: 'hs-medspa'
   },
   'hs-medspa': {
@@ -30,8 +30,8 @@ const projects = {
     stackNote: 'WP Rocket та Figma зазначені в матеріалах проєкту. Окремі вимірювання продуктивності або бізнес-результатів не наводяться.',
     url: 'https://medspatysons.com/', domain: 'medspatysons.com', cover: 'assets/medspa-home.png',
     images: [
-      {src: 'assets/medspa-home.png', title: 'Головна сторінка', caption: 'Загальний вигляд наявного сайту HS MedSpa Tysons — контекст проєкту.', detail: 'Контекст наявного сайту; авторство всього сайту не заявляється.'},
-      {src: 'assets/medspa-blog.png', title: 'Розділ Blog', caption: 'Розділ блогу HS MedSpa Tysons — моя розробка та інтеграція.', detail: 'Мій внесок: розробка та інтеграція блогу.'}
+      { src: 'assets/medspa-home.png', title: 'Головна сторінка', caption: 'Загальний вигляд наявного сайту HS MedSpa Tysons — контекст проєкту.', detail: 'Контекст наявного сайту; авторство всього сайту не заявляється.' },
+      { src: 'assets/medspa-blog.png', title: 'Розділ Blog', caption: 'Розділ блогу HS MedSpa Tysons — моя розробка та інтеграція.', detail: 'Мій внесок: розробка та інтеграція блогу.' }
     ], next: 'bullethq'
   }
 };
@@ -86,7 +86,7 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
 });
-menu.addEventListener('click', event => {if (event.target.closest('a')) closeMenu();});
+menu.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 
 function updateFilters() {
   let visible = 0;
@@ -147,16 +147,16 @@ function route() {
   if (isCase) {
     renderCase(id);
     document.title = `${projects[id].name} — Yakiv Balakirev`;
-    window.scrollTo({top: 0, behavior: 'instant'});
-    document.querySelector('#case-title').focus({preventScroll: true});
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.querySelector('#case-title').focus({ preventScroll: true });
   } else {
     currentCase = null;
     document.title = 'Yakiv Balakirev — WordPress Developer';
     if (hash && hash !== 'home') {
       const target = document.getElementById(hash);
-      if (target) requestAnimationFrame(() => target.scrollIntoView({behavior: 'instant'}));
-      else window.scrollTo({top: 0, behavior: 'instant'});
-    } else window.scrollTo({top: 0, behavior: 'instant'});
+      if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+    } else window.scrollTo({ top: 0, behavior: 'instant' });
   }
 }
 window.addEventListener('hashchange', route);
@@ -189,7 +189,7 @@ document.querySelector('#next-image').addEventListener('click', () => changeImag
 lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
 lightbox.addEventListener('close', () => {
   document.body.classList.remove('modal-open');
-  if (galleryTrigger?.isConnected) galleryTrigger.focus({preventScroll: true});
+  if (galleryTrigger?.isConnected) galleryTrigger.focus({ preventScroll: true });
 });
 document.addEventListener('keydown', e => {
   if (lightbox.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
